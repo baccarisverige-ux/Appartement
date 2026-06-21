@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movera · S+2 Jardins de Carthage</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1962298847777985');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1962298847777985&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+
+    <style>
+        /* ===== STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f2f6fc;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .card {
+            max-width: 800px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 36px;
+            box-shadow: 0 20px 45px rgba(0, 20, 30, 0.08), 0 8px 20px rgba(0, 0, 0, 0.02);
+            padding: 32px 36px 28px;
+            transition: all 0.2s ease;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 22px;
+            border-bottom: 1px solid #ecf0f5;
+            padding-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 1.5rem;
+            letter-spacing: -0.3px;
+            color: #1b2b3f;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: #1d6b8a;
+        }
+
+        .logo span {
+            background: #dce9f2;
+            padding: 3px 12px 3px 8px;
+            border-radius: 60px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #1a4b61;
+            margin-left: 4px;
+        }
+
+        .step-indicator {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #7a8b9f;
+            background: #eef3f8;
+            padding: 4px 16px;
+            border-radius: 40px;
+        }
+
+        .property-title {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #0c1e2c;
+            letter-spacing: -0.5px;
+            margin-top: 2px;
+            line-height: 1.2;
+        }
+
+        .price-tag {
+            display: inline-block;
+            background: #e5f0f7;
+            color: #10455f;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 6px 18px;
+            border-radius: 60px;
+            margin: 6px 0 10px 0;
+            border: 1px solid #c8dde9;
+        }
+
+        .property-desc {
+            font-size: 1rem;
+            color: #1f3a4b;
+            line-height: 1.7;
+            margin: 10px 0 18px 0;
+            background: #f8fafc;
+            padding: 16px 22px;
+            border-radius: 20px;
+            border-left: 5px solid #1d6b8a;
+        }
+
+        .question-label {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #1a3142;
+            margin: 16px 0 12px 0;
+            display: block;
+        }
+
+        .options-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: #f9fcff;
+            padding: 14px 20px;
+            border-radius: 60px;
+            border: 1px solid #e2eaf2;
+            transition: 0.15s ease;
+            cursor: pointer;
+        }
+
+        .option-item:hover {
+            background: #eef6fd;
+            border-color: #b6d0e0;
+        }
+
+        .option-item input[type="radio"] {
+            accent-color: #1d6b8a;
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .option-item label {
+            font-size: 1rem;
+            font-weight: 450;
+            color: #1b3140;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .btn-next {
+            background: #1f6f90;
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: 0.15s ease;
+            margin-top: 6px;
+            box-shadow: 0 6px 12px rgba(27, 86, 112, 0.15);
+            border: 1px solid #1a5e7a;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-next:hover {
+            background: #135875;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 18px rgba(20, 75, 100, 0.2);
+        }
+
+        .btn-next:disabled {
+            opacity: 0.5;
+            pointer-events: none;
+            filter: grayscale(0.3);
+        }
+
+        .btn-secondary {
+            background: #d3dfe9;
+            color: #1d3f55;
+            box-shadow: none;
+            border-color: #b8cadb;
+        }
+
+        .btn-secondary:hover {
+            background: #c2d2df;
+            transform: translateY(-2px);
+        }
+
+        .phone-field {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            border: 1px solid #d3dfe9;
+            border-radius: 80px;
+            padding: 4px 4px 4px 16px;
+            margin: 16px 0 12px;
+            transition: 0.2s;
+        }
+
+        .phone-field:focus-within {
+            border-color: #1d6b8a;
+            box-shadow: 0 0 0 3px rgba(29, 107, 138, 0.15);
+        }
+
+        .phone-field select {
+            border: none;
+            background: transparent;
+            font-size: 1rem;
+            font-weight: 500;
+            padding: 10px 0;
+            outline: none;
+            color: #1c3142;
+            width: 100px;
+            cursor: pointer;
+        }
+
+        .phone-field input {
+            border: none;
+            padding: 12px 8px 12px 0;
+            font-size: 1rem;
+            flex: 1;
+            outline: none;
+            background: transparent;
+            color: #0b1f2d;
+        }
+
+        .phone-field input::placeholder {
+            color: #a0b8cb;
+        }
+
+        .final-message {
+            text-align: center;
+            padding: 12px 0 6px;
+        }
+
+        .final-message i {
+            font-size: 2.8rem;
+            color: #1f7a5c;
+            background: #e1f3ec;
+            padding: 18px;
+            border-radius: 60px;
+            margin-bottom: 14px;
+            display: inline-block;
+        }
+
+        .final-message h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #103544;
+            margin-top: 4px;
+        }
+
+        .final-message p {
+            color: #2d536b;
+            margin-top: 8px;
+            font-size: 1rem;
+        }
+
+        .footer-contact {
+            margin-top: 28px;
+            border-top: 1px solid #e3ecf5;
+            padding-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 18px 28px;
+            font-size: 0.9rem;
+            color: #1e4b62;
+        }
+
+        .footer-contact a {
+            color: #1f5f7a;
+            text-decoration: none;
+            font-weight: 450;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .footer-contact a i {
+            font-size: 0.9rem;
+            color: #2a7a9b;
+        }
+
+        .footer-contact a:hover {
+            color: #0d4057;
+            text-decoration: underline;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .flex { display: flex; align-items: center; gap: 12px; }
+        .flex-between { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .justify-end { justify-content: flex-end; }
+        .mt-1 { margin-top: 8px; }
+        .text-center { text-align: center; }
+
+        @media (max-width: 500px) {
+            .card { padding: 18px; }
+            .property-title { font-size: 1.5rem; }
+            .phone-field { flex-wrap: wrap; background: transparent; border: none; padding: 0; gap: 8px; }
+            .phone-field select { width: 100%; background: white; border: 1px solid #d3dfe9; border-radius: 60px; padding: 12px 16px; }
+            .phone-field input { width: 100%; border: 1px solid #d3dfe9; border-radius: 60px; padding: 12px 16px; }
+            .brand { flex-direction: column; align-items: flex-start; gap: 8px; }
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 0.8s ease-in-out infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+<div class="card" id="appContainer">
+
+    <!-- Brand + Step -->
+    <div class="brand">
+        <div class="logo">
+            <i class="fas fa-building"></i> Movera <span>immobilier</span>
+        </div>
+        <div class="step-indicator" id="stepDisplay">Étape 1 / 4</div>
+    </div>
+
+    <!-- ========= PAGE 1 ========= -->
+    <div id="page1">
+        <h1 class="property-title">S+2 – 168 m² aux Jardins de Carthage</h1>
+        <div class="price-tag"><i class="fas fa-tag" style="margin-right: 8px;"></i>595 000 TND</div>
+        <div class="property-desc">
+            <i class="fas fa-location-dot" style="margin-right: 8px; color: #1d6b8a;"></i>
+            Cet appartement S+2 de 168 m² est situé au premier étage dans un cadre calme aux Jardins de Carthage. Il comprend une salle de bain, une salle d’invités, ainsi qu’une place de parking attitrée.
+        </div>
+
+        <span class="question-label"><i class="far fa-circle-check" style="margin-right: 8px;"></i>Veuillez choisir une des réponses suivantes</span>
+        <div class="options-group" id="group1">
+            <div class="option-item"><input type="radio" name="interet" value="Je suis intéressé par cet appartement, je souhaite aller à l’étape suivante." id="opt1a"><label for="opt1a">Je suis intéressé par cet appartement, je souhaite aller à l’étape suivante.</label></div>
+            <div class="option-item"><input type="radio" name="interet" value="Je suis intéressé, mais je ne veux pas m’engager pour le moment." id="opt1b"><label for="opt1b">Je suis intéressé, mais je ne veux pas m’engager pour le moment.</label></div>
+            <div class="option-item"><input type="radio" name="interet" value="Je ne suis pas intéressé du tout." id="opt1c"><label for="opt1c">Je ne suis pas intéressé du tout.</label></div>
+        </div>
+        <div class="flex justify-end">
+            <button class="btn-next" id="toPage2" disabled>Suivant <i class="fas fa-arrow-right"></i></button>
+        </div>
+    </div>
+
+    <!-- ========= PAGE 2 ========= -->
+    <div id="page2" class="hidden">
+        <span class="question-label"><i class="far fa-calendar-check" style="margin-right: 8px;"></i>Veuillez choisir une des réponses suivantes</span>
+        <div class="options-group" id="group2">
+            <div class="option-item"><input type="radio" name="visite" value="Je voudrais faire une visite cette semaine." id="opt2a"><label for="opt2a">Je voudrais faire une visite cette semaine.</label></div>
+            <div class="option-item"><input type="radio" name="visite" value="Je voudrais être contacté pour fixer un rendez-vous." id="opt2b"><label for="opt2b">Je voudrais être contacté pour fixer un rendez-vous.</label></div>
+            <div class="option-item"><input type="radio" name="visite" value="Je suis occupé pour le moment, je contacterai Movera Immobilier." id="opt2c"><label for="opt2c">Je suis occupé pour le moment, je contacterai Movera Immobilier aux numéros : 27180832 ou 555508108.</label></div>
+            <div class="option-item"><input type="radio" name="visite" value="Je ne voulais pas une visite." id="opt2d"><label for="opt2d">Je ne voulais pas une visite.</label></div>
+        </div>
+        <div class="flex-between">
+            <button class="btn-next btn-secondary" id="backTo1">Retour</button>
+            <button class="btn-next" id="toPage3" disabled>Suivant <i class="fas fa-arrow-right"></i></button>
+        </div>
+    </div>
+
+    <!-- ========= PAGE 3 (téléphone) ========= -->
+    <div id="page3" class="hidden">
+        <div class="text-center" style="margin: 8px 0 6px;">
+            <i class="fas fa-phone-alt" style="font-size: 2.2rem; color: #1d6b8a; background: #e6f0f8; padding: 14px; border-radius: 60px;"></i>
+        </div>
+        <span class="question-label" style="text-align: center; display: block;">Veuillez entrer votre numéro de téléphone</span>
+        <div class="phone-field">
+            <select id="countryCode">
+                <option value="+216">🇹🇳 +216</option>
+                <option value="+33">🇫🇷 +33</option>
+                <option value="+1">🇺🇸 +1</option>
+                <option value="+44">🇬🇧 +44</option>
+                <option value="+49">🇩🇪 +49</option>
+                <option value="+34">🇪🇸 +34</option>
+                <option value="+39">🇮🇹 +39</option>
+                <option value="+90">🇹🇷 +90</option>
+                <option value="+971">🇦🇪 +971</option>
+                <option value="+966">🇸🇦 +966</option>
+                <option value="+212">🇲🇦 +212</option>
+                <option value="+216" selected>🇹🇳 +216</option>
+            </select>
+            <input type="tel" id="phoneInput" placeholder="12 345 678" value="">
+        </div>
+        <div class="flex-between">
+            <button class="btn-next btn-secondary" id="backTo2">Retour</button>
+            <button class="btn-next" id="submitForm" style="background: #1f7a5c; border-color: #136445;">Envoyer <i class="fas fa-paper-plane"></i></button>
+        </div>
+        <p style="font-size: 0.8rem; color: #6e8b9f; margin-top: 14px; text-align: center;"><i class="fas fa-lock" style="margin-right: 4px;"></i> Vos coordonnées sont sécurisées</p>
+    </div>
+
+    <!-- ========= PAGE FINALE ========= -->
+    <div id="pageFinal" class="hidden">
+        <div class="final-message">
+            <i class="fas fa-check-circle"></i>
+            <h3>Nous avons bien reçu votre formulaire</h3>
+            <p>Un de nos agents vous contactera bientôt.</p>
+            <div style="margin: 18px 0 8px; display: flex; justify-content: center;">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='50' viewBox='0 0 200 60'%3E%3Crect width='200' height='60' rx='12' fill='%231d5a77'/%3E%3Ctext x='20' y='40' font-family='Inter, sans-serif' font-size='22' fill='white' font-weight='600'%3EMovera%3C/text%3E%3Ctext x='105' y='38' font-family='Inter' font-size='14' fill='%23b3d9f0'%3Eimmobilier%3C/text%3E%3C/svg%3E" alt="Movera logo" style="max-width: 180px; width: 100%;">
+            </div>
+        </div>
+        <div class="footer-contact" style="margin-top: 12px; border-top: none; padding-top: 0;">
+            <a href="tel:+21627180832"><i class="fas fa-phone"></i> 27 180 832</a>
+            <a href="https://movera-immobilier.com" target="_blank"><i class="fas fa-globe"></i> movera-immobilier.com</a>
+            <a href="mailto:movera.immobilier@outlook.com"><i class="fas fa-envelope"></i> movera.immobilier@outlook.com</a>
+        </div>
+        <div style="text-align: center; margin-top: 16px;">
+            <button class="btn-next btn-secondary" id="resetAll"><i class="fas fa-undo-alt"></i> Recommencer</button>
+        </div>
+    </div>
+
+    <!-- footer contact (pages 1-3) -->
+    <div id="footerDynamic" class="footer-contact">
+        <a href="tel:+21627180832"><i class="fas fa-phone"></i> 27 180 832</a>
+        <a href="https://movera-immobilier.com" target="_blank"><i class="fas fa-globe"></i> movera-immobilier.com</a>
+        <a href="mailto:movera.immobilier@outlook.com"><i class="fas fa-envelope"></i> movera.immobilier@outlook.com</a>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ===== ÉLÉMENTS DOM =====
+        const page1 = document.getElementById('page1');
+        const page2 = document.getElementById('page2');
+        const page3 = document.getElementById('page3');
+        const pageFinal = document.getElementById('pageFinal');
+        const stepDisplay = document.getElementById('stepDisplay');
+        const footer = document.getElementById('footerDynamic');
+
+        const toPage2Btn = document.getElementById('toPage2');
+        const toPage3Btn = document.getElementById('toPage3');
+        const backTo1 = document.getElementById('backTo1');
+        const backTo2 = document.getElementById('backTo2');
+        const submitBtn = document.getElementById('submitForm');
+        const resetBtn = document.getElementById('resetAll');
+
+        const radioGroup1 = document.querySelectorAll('input[name="interet"]');
+        const radioGroup2 = document.querySelectorAll('input[name="visite"]');
+        const phoneInput = document.getElementById('phoneInput');
+        const countrySelect = document.getElementById('countryCode');
+
+        // ===== BOT TELEGRAM =====
+        const BOT_TOKEN = '8591121516:AAGdbTtzZStdwyfeGdLdOAVKbOq11oYoeEU';
+        const CHAT_ID = '8021732992';
+
+        // ===== FONCTIONS =====
+        function showPage(pageId) {
+            [page1, page2, page3, pageFinal].forEach(p => p.classList.add('hidden'));
+            document.getElementById(pageId).classList.remove('hidden');
+            if (pageId === 'pageFinal') {
+                footer.style.display = 'none';
+            } else {
+                footer.style.display = 'flex';
+            }
+            const steps = { page1: '1 / 4', page2: '2 / 4', page3: '3 / 4', pageFinal: '4 / 4' };
+            stepDisplay.textContent = 'Étape ' + (steps[pageId] || '');
+        }
+
+        function checkRadioGroup(group, btn) {
+            const checked = Array.from(group).some(r => r.checked);
+            btn.disabled = !checked;
+            return checked;
+        }
+
+        // ===== ÉVÉNEMENTS RADIO =====
+        radioGroup1.forEach(r => r.addEventListener('change', function() {
+            checkRadioGroup(radioGroup1, toPage2Btn);
+        }));
+
+        radioGroup2.forEach(r => r.addEventListener('change', function() {
+            checkRadioGroup(radioGroup2, toPage3Btn);
+        }));
+
+        // ===== NAVIGATION =====
+        toPage2Btn.addEventListener('click', function() {
+            if (!checkRadioGroup(radioGroup1, toPage2Btn)) return;
+            showPage('page2');
+        });
+
+        backTo1.addEventListener('click', function() { showPage('page1'); });
+
+        toPage3Btn.addEventListener('click', function() {
+            if (!checkRadioGroup(radioGroup2, toPage3Btn)) return;
+            showPage('page3');
+        });
+
+        backTo2.addEventListener('click', function() { showPage('page2'); });
+
+        // ===== SOUMISSION (avec événement Lead) =====
+        submitBtn.addEventListener('click', function() {
+            const phone = phoneInput.value.trim();
+            if (!phone) {
+                alert('Veuillez entrer un numéro de téléphone.');
+                return;
+            }
+            const code = countrySelect.value;
+            const fullNumber = code + ' ' + phone;
+
+            let interet = '';
+            for (let r of radioGroup1) if (r.checked) interet = r.value;
+            let visite = '';
+            for (let r of radioGroup2) if (r.checked) visite = r.value;
+
+            // Construction du message Telegram
+            const message = `🏢 *Nouveau lead Movera Immobilier*%0A%0A📍 *Appartement*: S+2 – 168 m² Jardins de Carthage%0A💰 *Prix*: 595 000 TND%0A%0A📌 *Intérêt*: ${interet}%0A📅 *Visite*: ${visite}%0A📞 *Téléphone*: ${fullNumber}%0A%0A🔗 movera-immobilier.com`;
+
+            // Désactiver le bouton / spinner
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="spinner"></span> Envoi...';
+
+            // Envoi vers Telegram
+            fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    chat_id: CHAT_ID,
+                    text: message.replace(/%0A/g, '\n'),
+                    parse_mode: 'Markdown'
+                })
+            })
+            .then(response => {
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                return response.json();
+            })
+            .then(data => {
+                if (data.ok) {
+                    // ✅ SUCCÈS → Envoi de l'événement LEAD à Meta Pixel
+                    console.log('✅ Envoi de l\'événement Lead à Meta Pixel');
+                    fbq('track', 'Lead', {
+                        content_name: 'Appartement S+2 Jardins de Carthage',
+                        content_category: 'lead_immobilier',
+                        value: 595000,
+                        currency: 'TND'
+                    });
+
+                    // Afficher la page finale
+                    showPage('pageFinal');
+                } else {
+                    alert('Erreur lors de l\'envoi à Telegram: ' + (data.description || 'Erreur inconnue'));
+                    // Réactiver le bouton
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = 'Envoyer <i class="fas fa-paper-plane"></i>';
+                }
+            })
+            .catch(err => {
+                console.error('❌ Erreur réseau:', err);
+                alert('Erreur réseau. Vérifiez votre connexion et que le bot est actif.');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'Envoyer <i class="fas fa-paper-plane"></i>';
+            });
+        });
+
+        // ===== RÉINITIALISATION =====
+        resetBtn.addEventListener('click', function() {
+            radioGroup1.forEach(r => r.checked = false);
+            radioGroup2.forEach(r => r.checked = false);
+            phoneInput.value = '';
+            toPage2Btn.disabled = true;
+            toPage3Btn.disabled = true;
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = 'Envoyer <i class="fas fa-paper-plane"></i>';
+            showPage('page1');
+            footer.style.display = 'flex';
+        });
+
+        // ===== INIT =====
+        showPage('page1');
+        toPage2Btn.disabled = true;
+        toPage3Btn.disabled = true;
+
+        // Entrée sur téléphone
+        phoneInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') submitBtn.click();
+        });
+
+    })();
+</script>
+</body>
+</html>
